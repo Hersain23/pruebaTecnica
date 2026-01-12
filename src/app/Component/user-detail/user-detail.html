@@ -1,0 +1,53 @@
+<dialog #userDialog class="custom-modal" aria-describedby="modal de descripcion ">
+  
+    
+    <button class="btn-icon-close" (click)="close()">&times;</button>
+
+    <header class="modal-header">
+      <div class="user-avatar">
+        {{ initials }}
+      </div>
+      <div class="user-main-info">
+        <h3> {{user?.name}} </h3>
+        <span> {{user?.email}} </span>
+      </div>
+    </header>
+
+    <div class="modal-body">
+      <section class="info-section">
+        <h4>{{labelInfoContac}}</h4>
+        <div class="info-card">
+          <mat-icon>phone</mat-icon>
+          <p> {{user?.phone}} </p>
+        </div>
+        <div class="info-card">
+          <mat-icon>language</mat-icon>
+          <p> {{user?.website}} </p>
+        </div>
+      </section>
+
+      <section class="info-section">
+        <h4>{{labelInfoCompany}}</h4>
+        <div class="info-card">
+          <mat-icon>business</mat-icon>
+          <p> {{user?.company?.name}} </p>
+        </div>
+      </section>
+
+      <section class="info-section">
+        <h4>{{labelInfoAddress}}</h4>
+        <div class="info-card address-card">
+          <mat-icon>location_on</mat-icon>
+          <div class="address-details">
+            <p> {{user?.address?.street}} </p>
+            <p> {{user?.address?.suite}} </p>
+            <p class="city-text"> {{user?.address?.city}} </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    
+
+  
+</dialog>

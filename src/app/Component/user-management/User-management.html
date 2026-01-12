@@ -1,0 +1,134 @@
+<div class="container">
+
+    <div class="container-header m-20"> <!-- Empieza el contenedor del header-->
+        <div class="container-header-icon aligin-center "> 
+            <div class="container-header-icon-box aligin-center">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    width="35"
+                    height="35"
+                    fill="white"
+                    aria-label="User Icon">
+                    <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5z"/>
+                    <path d="M12 14c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5z"/>
+                </svg>
+                
+            </div>
+        </div>
+        <div class="container-header-items ">
+            <div class="container-header-items-title">
+                <h1> {{ title }}</h1>
+            </div>
+            <div class="container-header-items-legend">
+                <h2> {{ subTitle }}</h2>
+            </div>
+        </div>
+    </div>  <!-- Finaliza el contenedor del header-->
+
+    <div class="container-search m-20"> <!-- Empieza el contenedor del search-->
+       <mat-form-field appearance="outline">
+            <mat-label class="color-placeholder">{{ matLabel }}</mat-label>
+            <mat-icon matPrefix class="color-placeholder">search</mat-icon> 
+            <input matInput [formControl]="searchControl" placeholder="Ej. Fulanito Perez" aria-describedby="Input-nombre">
+        </mat-form-field>
+    </div>  <!-- Finaliza el contenedor del search-->
+
+    <div class="container-list"> <!--Empieza el contenedor del listado de usuarios-->
+      <div class="skeleton-table-container" *ngIf="!(filterUserData$ | async)">
+        <div class="skeleton-header"></div>
+          <div class="skeleton-row" *ngFor="let item of [1,2,3,4,5,6]">
+            <div class="skeleton-cell">
+            <div class="s-circle"></div>
+            <div class="s-line w-60"></div>
+            </div>
+            <div class="skeleton-cell">
+              <div class="s-line w-80"></div>
+            </div>
+            <div class="skeleton-cell">
+              <div class="s-line w-40"></div>
+            </div>
+            <div class="skeleton-cell btn-cell">
+              <div class="s-btn"></div>
+            </div>
+          </div>
+        </div>
+      <ng-container *ngIf="filterUserData$ | async as response">
+  
+        <div *ngIf="response.status.status === 'error'" class="container-list-alert-error">
+          <div class="error-container">
+            <div class="error-card">
+            <div class="icon-box">
+              <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#e74c3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 1l22 22M16.72 11.06A10.94 10.94 0 0 1 19 12.55M5 12.55a10.94 10.94 0 0 1 5.17-2.39M10.71 5.05A16 16 0 0 1 22.58 9M1.42 9a15.91 15.91 0 0 1 4.7-2.88M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"></path>
+              </svg>
+            </div>
+            <h2>Ups, ¡parece que no hay conexión!</h2>
+            <p>Revisa tu red y recarga la página para continuar.</p>
+            <button (click)="reload()" class="reload-btn" aria-label="Recarga de Pagina">
+              {{labelReloadButton}}
+            </button>
+          </div>
+          </div>
+        </div>
+
+        <table mat-table [dataSource]="response.data || []"  *ngIf="response.status.status === 'success'" >
+      
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef > {{titleName}} </th>
+            <td mat-cell *matCellDef="let element">
+              <div class="aligin-center">
+                <mat-icon class="icon">person</mat-icon>
+                {{ element.name }}
+              </div>
+              
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="email">
+            <th mat-header-cell *matHeaderCellDef> {{titleEmail}} </th>
+            <td mat-cell *matCellDef="let element" class="font-grey"> 
+              <div class="aligin-center">
+                <mat-icon class="icon">email</mat-icon>
+                {{ element.email }} 
+              </div>
+              
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="city">
+            <th mat-header-cell *matHeaderCellDef> {{titleCity}} </th>
+            <td mat-cell *matCellDef="let element" class="font-grey"> 
+              <div class="aligin-center">
+                <mat-icon class="icon">location_on</mat-icon>
+                {{ element.address?.city }} 
+              </div>
+              
+
+            </td>
+          </ng-container>
+      
+          <ng-container matColumnDef="seeMore">
+            <th mat-header-cell *matHeaderCellDef> </th>
+            <td mat-cell *matCellDef="let element"> 
+            <button aria-label="See more" class="button-see" (click)="openSeeMoreDialog(element, detalleModal)">
+              <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#FFFFFF" class="icon-see"><path d="M480-320q75 0 127.5-52.5T660-500q0-75-52.5-127.5T480-680q-75 0-127.5 52.5T300-500q0 75 52.5 127.5T480-320Zm0-72q-45 0-76.5-31.5T372-500q0-45 31.5-76.5T480-608q45 0 76.5 31.5T588-500q0 45-31.5 76.5T480-392Zm0 192q-146 0-266-81.5T40-500q54-137 174-218.5T480-800q146 0 266 81.5T920-500q-54 137-174 218.5T480-200Zm0-300Zm0 220q113 0 207.5-59.5T832-500q-50-101-144.5-160.5T480-720q-113 0-207.5 59.5T128-500q50 101 144.5 160.5T480-280Z"/></svg>
+              Ver más
+            </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+    <div *ngIf="response.status.status === 'success' && response.data?.length === 0" class="no-results">
+       "{{ labelNoResults }} {{ searchControl.value }}"
+    </div>
+
+    </ng-container>
+    </div><!-- Finaliza el contenedor del listado de usuarios-->
+
+    <app-user-detail #detalleModal [user]="selectedUser"></app-user-detail>
+
+  
+</div>

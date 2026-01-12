@@ -1,0 +1,36 @@
+@use '@angular/material' as mat;
+
+body {
+ 
+  background:#05070B;
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  margin: 0;
+}
+
+*{
+    box-sizing: content-box;
+    padding: 0;
+    margin: 0;   
+    font-family: sans-serif;
+}
+
+:root{
+    --color-black-background: #05070B;
+    --color-gren-background: #11AD32;
+    --color-black-secondary: #0D1014;
+    --color-header-table-background: #12151A;
+    --color-font-white:#EEEEEE;
+    --color-font-grey:#8F8F8F;
+    @include mat.table-overrides((
+      row-item-label-text-color: white,
+      header-headline-color: var(--color-font-grey),
+      background-color: orange,
+    ));
+    
+    
+}
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+
